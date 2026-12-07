@@ -260,4 +260,92 @@ td{padding:11px 12px 11px 0;border-bottom:1px solid var(--rule);vertical-align:t
 
 </script>
 </body>
+
+<!-- =====================================
+     원주 교통 호재 조회수 카운터
+     iCount / 회원가입 불필요
+===================================== -->
+
+<div id="visitor-counter">
+  <div class="visitor-box">
+    <span>누적 조회수</span>
+    <strong id="total-views">집계 중...</strong>
+  </div>
+
+  <div class="visitor-line"></div>
+
+  <div class="visitor-box">
+    <span>오늘 조회수</span>
+    <strong id="today-views">집계 중...</strong>
+  </div>
+</div>
+
+<style>
+#visitor-counter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  padding: 22px 15px;
+  margin-top: 35px;
+  background: #f5f7fa;
+  border-top: 1px solid #e5e7eb;
+  color: #64748b;
+  text-align: center;
+  font-size: 13px;
+}
+
+#visitor-counter .visitor-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+#visitor-counter strong {
+  font-size: 20px;
+  color: #1e293b;
+}
+
+#visitor-counter .visitor-line {
+  width: 1px;
+  height: 35px;
+  background: #dbe1e8;
+}
+
+@media (max-width: 480px) {
+  #visitor-counter {
+    gap: 25px;
+  }
+}
+</style>
+
+<!-- iCount 방문 기록 -->
+<script src="https://icount.kr/c.js?id=root-riverside.github.io"></script>
+
+<!-- 조회수 표시 -->
+<script>
+(async function () {
+  try {
+    const response = await fetch(
+      'https://icount.kr/api.php?id=root-riverside.github.io'
+    );
+
+    if (!response.ok) throw new Error('API 오류');
+
+    const data = await response.json();
+
+    document.getElementById('total-views').textContent =
+      Number(data.total.pv).toLocaleString('ko-KR') + '회';
+
+    document.getElementById('today-views').textContent =
+      Number(data.today.pv).toLocaleString('ko-KR') + '회';
+
+  } catch (error) {
+    document.getElementById('total-views').textContent = '조회 불가';
+    document.getElementById('today-views').textContent = '조회 불가';
+    console.error('조회수 로딩 실패:', error);
+  }
+})();
+</script>
+
 </html>
