@@ -340,11 +340,15 @@ td{padding:11px 12px 11px 0;border-bottom:1px solid var(--rule);vertical-align:t
     document.getElementById('today-views').textContent =
       Number(data.today.pv).toLocaleString('ko-KR') + '회';
 
+
   } catch (error) {
-    document.getElementById('total-views').textContent = '조회 불가';
-    document.getElementById('today-views').textContent = '조회 불가';
-    console.error('조회수 로딩 실패:', error);
+  document.getElementById('total-views').textContent = '오류 발생';
+  document.getElementById('today-views').textContent = '오류 발생';
+
+  console.error('조회수 오류:', error);
+  alert('조회수 오류: ' + error.message);
   }
+
 })();
 </script>
 
