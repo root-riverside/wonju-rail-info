@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14213D"><meta name="description" content="경의중앙선 전동차의 원주역 연장 지자체 건의">
+<title>경의중앙선 원주 연장 | 원주 교통 정보</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14213D; --ground:#EEF1F4; --paper:#fff; --rule:#D3D9E0; --muted:#566275;
+  --blue:#0054A6; --amber:#F2A900; --amber-bg:#FFF4D1; --amber-ink:#4A3000;
+  --c:#14213D;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,.tab:focus-visible,.map-scroll:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* 머리: 역명판 */
+.top{background:var(--ink);padding:28px 0 30px}
+.sign{background:var(--paper);border-radius:6px;overflow:hidden;box-shadow:0 0 0 3px #ffffff22}
+.sign-for{margin:0;padding:22px 28px 0;font-size:14px;font-weight:600;color:var(--muted)}
+.sign h1{margin:6px 0 0;padding:0 28px;font-size:clamp(30px,6vw,54px);line-height:1.18;font-weight:700;letter-spacing:-.02em}
+.sign-lead{margin:14px 0 24px;padding:0 28px;max-width:40em;color:#33405a}
+.sign-band{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--blue);color:#fff;
+  padding:10px 20px;font-size:14px;font-weight:600}
+.sign-band .asof{font-weight:500;opacity:.92;text-align:center}
+.sign-band .dir{white-space:nowrap}
+
+main.wrap{padding-top:26px;padding-bottom:56px}
+
+/* 표기 읽는 법 */
+.key{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:16px 20px 12px}
+.key h2{margin:0 0 8px;font-size:16px}
+.key ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:4px 24px}
+.key li{display:flex;gap:10px;align-items:baseline;font-size:14px;color:#33405a;padding:4px 0}
+.key .bd{flex:none;min-width:84px;justify-content:center}
+
+/* 구분 배지 */
+.bd{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;line-height:1;padding:5px 9px;border-radius:99px;
+  border:1.5px solid;white-space:nowrap;vertical-align:middle}
+.bd-now{background:var(--ink);border-color:var(--ink);color:#fff}
+.bd-off{background:#fff;border-color:var(--blue);color:var(--blue)}
+.bd-plan{background:#fff;border-color:#1E8E5A;color:#14653F}
+.bd-local{background:#fff;border-color:#6B4BB8;color:#4E3590}
+.bd-est{border:1.5px dashed #8A5A00;color:var(--amber-ink);font-weight:700;
+  background:repeating-linear-gradient(135deg,#FFE9A8 0 4px,#F7D36B 4px 6px)}
+.bd-none{background:#F1F3F6;border-color:#C3CAD4;color:var(--muted)}
+
+/* 탭 */
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;margin:22px -20px 0;padding:10px 20px;
+  background:var(--ground);border-bottom:1px solid var(--rule);scrollbar-width:thin}
+.tab{flex:none;display:flex;flex-direction:column;gap:1px;text-decoration:none;color:var(--ink);background:var(--paper);
+  border:1px solid var(--rule);border-top:5px solid var(--c);border-radius:4px;padding:7px 13px 8px;min-width:104px}
+.tab-name{font-weight:700;font-size:15px;line-height:1.35;white-space:nowrap}
+.tab-st{font-size:12.5px;color:var(--muted);line-height:1.3}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);border-top-color:var(--c);color:#fff}
+.tab[aria-selected=true] .tab-st{color:#C9D2E0}
+.tab:hover{border-color:var(--ink)}
+
+/* 패널 */
+.panel{background:var(--paper);border:1px solid var(--rule);border-top:5px solid var(--c);border-radius:6px;
+  padding:clamp(18px,3.4vw,34px);margin-top:18px;scroll-margin-top:84px}
+.js .panel[hidden]{display:none}
+.panel-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.panel h2{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.25;letter-spacing:-.01em}
+.chip{font-size:13px;font-weight:700;color:#fff;background:var(--c);padding:4px 11px;border-radius:99px}
+.lead{margin:12px 0 0;max-width:44em;font-size:17px;color:#2A3650}
+.panel h3{margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--rule);font-size:18px}
+.panel p{max-width:46em}
+.panel ul{margin:8px 0;padding-left:20px;max-width:46em}
+.panel li{margin:6px 0}
+.fine{font-size:14.5px;color:#3C4861;background:#F5F7F9;border-left:4px solid var(--rule);padding:10px 14px;margin:14px 0 0;border-radius:0 4px 4px 0}
+
+/* 노선도 */
+.map{margin:22px 0 0;border:1px solid var(--rule);border-radius:4px;background:#FBFCFD}
+.map-scroll{overflow-x:auto}
+.map svg{display:block;width:100%;min-width:720px;height:auto;font-family:inherit}
+.map-hint{display:none;margin:0;padding:2px 14px 0;font-size:12.5px;color:var(--muted)}
+.ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ln-butt{stroke-linecap:butt}
+.halo{paint-order:stroke;stroke:#FBFCFD;stroke-width:4px;stroke-linejoin:round}
+.panel .legend{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;max-width:none;padding:10px 14px 4px;border-top:1px solid var(--rule);font-size:13px;color:#33405a}
+.legend li{display:flex;align-items:center;gap:7px;margin:0}
+.legend svg{width:34px;height:auto;min-width:0;flex:none}
+.legend svg.sw-st{width:18px}
+.map figcaption{padding:2px 14px 10px;font-size:13px;color:var(--muted)}
+
+/* 핵심 수치 */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:22px 0 0;border-top:2px solid var(--ink)}
+.facts>div{padding:11px 14px 12px 0;border-bottom:1px solid var(--rule)}
+.facts dt{font-size:13px;color:var(--muted)}
+.facts dd{margin:1px 0 0;font-weight:700;font-size:16.5px;line-height:1.45}
+
+/* 표 */
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--muted);padding:8px 12px 8px 0;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:11px 12px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.times td:first-child,.ops td:first-child,.sum td:first-child{font-weight:600;min-width:9.5em}
+.times td.t{font-weight:700;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.times td:nth-child(3){white-space:nowrap}
+.times td:last-child,.ops td:last-child{color:#3C4861;font-size:14.5px}
+.times tr.is-est td{background:var(--amber-bg)}
+.times tr.is-est td:first-child{box-shadow:inset 4px 0 0 var(--amber);padding-left:12px}
+.ops td:nth-child(2){min-width:16em}
+.sum td:last-child{white-space:nowrap}
+.sum a{font-weight:700}
+
+/* 절차 */
+.panel .steps{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;counter-reset:s;max-width:none}
+.steps li{counter-increment:s;flex:1 1 118px;margin:0;border:1px solid var(--rule);border-radius:4px;padding:8px 10px;font-weight:600;font-size:14.5px;line-height:1.4;background:#fff}
+.steps li::before{content:counter(s);display:block;font-size:12.5px;color:var(--muted);font-weight:700}
+.steps li.done{background:var(--ink);border-color:var(--ink);color:#fff}
+.steps li.done::before{color:#C9D2E0}
+.steps small{display:block;font-weight:400;font-size:12.5px;opacity:.85}
+
+/* 출처 */
+.src h3{font-size:15px;margin-top:30px}
+.panel .src ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 18px;max-width:none}
+.src li{margin:0;font-size:13.5px}
+
+/* 면책 */
+.notice{margin-top:26px;padding:20px 22px;border:1px solid var(--rule);border-radius:6px;background:#F7F8FA}
+.notice h2{margin:0 0 6px;font-size:18px}
+.notice p{margin:8px 0;font-size:14.5px;color:#3C4861;max-width:52em}
+
+.foot{background:var(--ink);color:#C9D2E0;padding:26px 0;font-size:13.5px}
+.foot p{margin:4px 0}.foot b{color:#fff}
+
+@media (max-width:760px){
+  .facts{grid-template-columns:1fr 1fr}
+  .map-hint{display:block}
+  .sign-band{flex-wrap:wrap;justify-content:center;font-size:13px}
+  .sign-band .asof{order:3;flex-basis:100%}
+  .sign-for,.sign h1,.sign-lead{padding-left:20px;padding-right:20px}
+}
+@media (max-width:640px){
+  table,thead,tbody,tr,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  tr{border-bottom:1px solid var(--rule);padding:10px 0}
+  td{border:0;padding:2px 0}
+  td[data-th]::before{content:attr(data-th);display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:4px}
+  td:first-child[data-th]::before{display:none}
+  .times td:first-child,.ops td:first-child,.sum td:first-child{font-size:16px;min-width:0}
+  .ops td:nth-child(2){min-width:0}
+  .times td.t,.times td:nth-child(3){display:inline-block;vertical-align:middle;margin:4px 10px 2px 0}
+  .times td.t::before,.times td:nth-child(3)::before{display:none}
+  .times tr.is-est{background:var(--amber-bg);box-shadow:inset 4px 0 0 var(--amber);padding-left:12px;padding-right:8px}
+  .times tr.is-est td{background:none}
+  .times tr.is-est td:first-child{box-shadow:none;padding-left:0}
+  .sum td:last-child{white-space:normal}
+}
+@media (max-width:420px){.facts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  .tabs{display:none}.js .panel[hidden]{display:block}.top{background:none;padding:0}
+  .panel{break-inside:avoid-page}
+}
+
+
+
+.site-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.site-nav a{display:inline-block;padding:7px 12px;border:1px solid var(--rule);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.site-nav a[aria-current=page]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.portal-hero{background:linear-gradient(135deg,#14213D,#174D75);color:#fff;border-radius:12px;padding:30px;margin-bottom:22px}
+.portal-hero h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:0 0 10px}
+.portal-hero p{margin:0;color:#e2eaf4}
+.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.portal-card{display:block;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:20px;color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.portal-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px #14213d18}
+.portal-card h2{font-size:20px;margin:0 0 7px}
+.portal-card p{margin:0;color:var(--muted);font-size:14px}
+.portal-card .go{display:inline-block;margin-top:14px;color:var(--blue);font-weight:700;font-size:13px}
+.property-map{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--rule)}
+.map-caption{font-size:13px;color:var(--muted);margin:9px 0 20px}
+.property-table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+.property-table th,.property-table td{padding:10px 9px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.property-table th{background:#f2f5f8;white-space:nowrap}
+.status{display:inline-block;padding:3px 8px;border-radius:99px;font-size:12px;font-weight:700}
+.status.live{background:#d9f7ee;color:#08785c}.status.build{background:#fff0c2;color:#875900}
+.status.plan{background:#eee4ff;color:#6845a2}.status.school{background:#d9f1ff;color:#12668e}
+.note-box{padding:15px;background:#f5f7fa;border-left:4px solid #607d9b;border-radius:5px;color:#435066;font-size:13px}
+@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.portal-hero{padding:22px}.property-table{font-size:12px}.property-table th,.property-table td{padding:8px 6px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-73W8GZMNK0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-73W8GZMNK0');
+  document.addEventListener('click', function(e) {
+    const link = e.target.closest('a[data-track]');
+    if (link && typeof gtag === 'function') {
+      gtag('event', 'navigation_click', {
+        link_text: link.textContent.trim(),
+        link_url: link.href,
+        page_location: location.href
+      });
+    }
+  });
+</script>
+</head><body>
+<header class="top"><div class="wrap"><div class="sign">
+<p class="sign-for">원주 지역 정보 포털 · 비공식 정보 공유</p>
+<h1>원주, 어디까지 바뀔까?</h1>
+<p class="sign-lead">교통 · 부동산 · 도시개발 정보를 공개자료를 바탕으로 정리합니다.</p>
+<div class="sign-band"><span class="dir">WONJU LOCAL INFO</span><span class="asof">2026년 12월 기준</span></div>
+</div></div></header>
+<main class="wrap" style="padding-top:18px;padding-bottom:56px">
+<nav class="site-nav" aria-label="주요 메뉴">
+<a href="index.html" data-track >홈</a>
+<a href="transport.html" data-track aria-current=page>교통 호재</a>
+<a href="property.html" data-track >부동산</a>
+<a href="development.html" data-track >지역 개발</a>
+</nav>
+<p><a href="transport.html">← 교통 호재 목록으로</a></p><section aria-labelledby="tab-gyeongui-jungang" class="panel" id="gyeongui-jungang" role="tabpanel" style="--c:#17A398"><div class="panel-head"><h2>경의중앙선 원주 연장</h2><span class="chip" style="--c:#17A398">지자체 건의</span></div><p class="lead">지평역이 종점인 경의중앙선 전철을 일신·양동·서원주를 거쳐 원주역까지 연장 운행하자는 원주시와 양평군의 공동 건의입니다. 선로는 이미 있어서 시설 개량과 전동차 구입이 주된 비용입니다.</p><figure class="map"><div aria-label="노선도, 좌우로 스크롤 가능" class="map-scroll" role="group" tabindex="0"><svg aria-label="경의중앙선 원주 연장 구상도" role="img" viewbox="0 0 900 250" xmlns="http://www.w3.org/2000/svg"><title>경의중앙선 원주 연장 구상도</title><desc>용산과 청량리에서 지평까지 운행 중인 경의중앙선 전철을 일신, 양동, 서원주를 거쳐 원주역까지 연장하려는 구간을 나타낸 개략도</desc><defs><pattern height="6" id="hatch" patterntransform="rotate(45)" patternunits="userSpaceOnUse" width="6"><rect fill="#FFE9A8" height="6" width="6"></rect><rect fill="#F7D36B" height="6" width="2.2"></rect></pattern></defs><path class="ln" d="M200,135 L850,135" stroke="#3F4C5F" stroke-width="5"></path><path class="ln" d="M110,125 L510,125" stroke="#17A398" stroke-width="5"></path><path class="ln" d="M110,125 L56,125" stroke="#17A398" stroke-width="5"></path><polygon fill="#17A398" points="49.0,125.0 63.8,119.2 63.8,130.8"></polygon><path class="ln" d="M510,125 L850,125" stroke="#17A398" stroke-dasharray="0.1 10" stroke-width="5"></path><rect fill="#fff" height="24" rx="7" stroke="#14213D" stroke-width="3" width="14" x="103" y="118"></rect><text class="halo" fill="#14213D" font-size="12.5" font-weight="600" text-anchor="middle" x="110" y="164.0">용산</text><rect fill="#fff" height="24" rx="7" stroke="#14213D" stroke-width="3" width="14" x="193" y="118"></rect><text class="halo" fill="#14213D" font-size="12.5" font-weight="600" text-anchor="middle" x="200" y="164.0">청량리</text><rect fill="#fff" height="24" rx="7" stroke="#14213D" stroke-width="3" width="14" x="278" y="118"></rect><text class="halo" fill="#14213D" font-size="12.5" font-weight="600" text-anchor="middle" x="285" y="164.0">덕소</text><rect fill="#fff" height="24" rx="7" stroke="#14213D" stroke-width="3" width="14" x="358" y="118"></rect><text class="halo" fill="#14213D" font-size="12.5" font-weight="600" text-anchor="middle" x="365" y="164.0">양평</text><rect fill="#fff" height="24" rx="7" stroke="#14213D" stroke-width="3" width="14" x="433" y="118"></rect><text class="halo" fill="#14213D" font-size="12.5" font-weight="600" text-anchor="middle" x="440" y="164.0">용문</text><rect fill="#fff" height="24" rx="7" stroke="#14213D" stroke-width="3" width="14" x="503" y="118"></rect><text class="halo" fill="#14213D" font-size="12.5" font-weight="600" text-anchor="middle" x="510" y="164.0">지평</text><rect fill="#fff" height="24" rx="7" stroke="#14213D" stroke-width="3" width="14" x="593" y="118"></rect><text class="halo" fill="#14213D" font-size="12.5" font-weight="600" text-anchor="middle" x="600" y="164.0">일신</text><rect fill="#fff" height="24" rx="7" stroke="#14213D" stroke-width="3" width="14" x="673" y="118"></rect><text class="halo" fill="#14213D" font-size="12.5" font-weight="600" text-anchor="middle" x="680" y="164.0">양동</text><rect fill="#fff" height="24" rx="7" stroke="#14213D" stroke-width="3" width="14" x="758" y="118"></rect><text class="halo" fill="#14213D" font-size="12.5" font-weight="600" text-anchor="middle" x="765" y="164.0">서원주</text><circle cx="850" cy="130" fill="#fff" r="11.5" stroke="#14213D" stroke-width="4"></circle><circle cx="850" cy="130" fill="#F2A900" r="5" stroke="#14213D" stroke-width="1.5"></circle><text class="halo" fill="#14213D" font-size="14.5" font-weight="700" text-anchor="middle" x="850" y="162.5">원주역</text><text class="halo" fill="#566275" font-size="11.5" font-weight="500" text-anchor="start" x="52" y="112.0">문산 방면</text><path d="M206,66 L206,60 L504,60 L504,66" fill="none" stroke="#17A398" stroke-width="1.5"></path><text class="halo" fill="#17A398" font-size="11.5" font-weight="500" text-anchor="middle" x="355.0" y="53.0"></text><rect fill="#14213D" height="21" rx="10.5" stroke="#14213D" stroke-width="1.5" width="206.9" x="251.5" y="29.5"></rect><text fill="#fff" font-size="11.5" x="261.5" y="44"><tspan font-weight="700">지평~청량리 1시간 21분</tspan><tspan dx="6" fill="#fff" font-size="11.0" font-weight="500">작성자 확인</tspan></text><path d="M516,66 L516,60 L850,60 L850,66" fill="none" stroke="#17A398" stroke-width="1.5"></path><text class="halo" fill="#17A398" font-size="11.5" font-weight="500" text-anchor="middle" x="683.0" y="53.0"></text><rect fill="#fff" height="21" rx="10.5" stroke="#6B4BB8" stroke-width="1.5" width="163.0" x="601.5" y="29.5"></rect><text fill="#4E3590" font-size="11.5" x="611.5" y="44"><tspan font-weight="700">원주~지평 32분</tspan><tspan dx="6" fill="#4E3590" font-size="11.0" font-weight="500">지자체 제안</tspan></text><text class="halo" fill="#0E7C73" font-size="11.5" font-weight="700" text-anchor="middle" x="683" y="84.0">전철 연장 건의 구간 (기존 선로 활용)</text><text class="halo" fill="#0E7C73" font-size="11.5" font-weight="700" text-anchor="middle" x="355" y="84.0">경의중앙선 전철 운행 중</text><path d="M206,198 L206,204 L850,204 L850,198" fill="none" stroke="#3F4C5F" stroke-width="1.5"></path><text class="halo" fill="#3F4C5F" font-size="11.5" font-weight="500" text-anchor="middle" x="528.0" y="219.0"></text><rect fill="#14213D" height="21" rx="10.5" stroke="#14213D" stroke-width="1.5" width="247.0" x="404.5" y="215.5"></rect><text fill="#fff" font-size="11.5" x="414.5" y="230"><tspan font-weight="700">청량리~원주 KTX-이음 48~59분</tspan><tspan dx="6" fill="#fff" font-size="11.0" font-weight="500">현재 시간표</tspan></text></svg></div><p class="map-hint">노선도는 좌우로 밀어서 볼 수 있습니다.</p><ul class="legend"><li><svg aria-hidden="true" viewbox="0 0 34 10"><path d="M2,5 L32,5" stroke="#3F4C5F" stroke-linecap="round" stroke-width="5"></path></svg><span>운행 중인 선로</span></li><li><svg aria-hidden="true" viewbox="0 0 34 10"><path d="M3,5 L32,5" stroke="#17A398" stroke-dasharray="0.1 9" stroke-linecap="round" stroke-width="5"></path></svg><span>지자체 건의 (선로는 있음)</span></li><li><svg aria-hidden="true" class="sw-st" viewbox="0 0 22 22"><circle cx="11" cy="11" fill="#fff" r="8" stroke="#14213D" stroke-width="3.2"></circle><circle cx="11" cy="11" fill="#F2A900" r="3.6" stroke="#14213D" stroke-width="1"></circle></svg><span>원주역</span></li></ul><figcaption>위쪽 선은 경의중앙선 전철, 아래쪽 선은 KTX-이음과 일반열차가 다니는 중앙선 선로입니다. 역 사이 간격과 방향은 실제와 다른 개략도입니다.</figcaption></figure><dl class="facts"><div><dt>연장하려는 구간</dt><dd>지평~일신~양동~서원주~원주</dd></div><div><dt>연장</dt><dd>약 36km</dd></div><div><dt>제안된 운행</dt><dd>8량 편성, 편도 하루 9회</dd></div><div><dt>사업비</dt><dd>470억 원 (원주 230억, 양평 240억)</dd></div><div><dt>연간 운영비</dt><dd>원주시·양평군 각 3억 원</dd></div><div><dt>단계</dt><dd>국가계획 반영 건의</dd></div></dl><h3>소요시간</h3><div class="tbl"><table class="times"><thead><tr><th>구간</th><th>소요시간</th><th>구분</th><th>근거와 전제</th></tr></thead><tbody><tr><td data-th="구간">원주역~지평</td><td class="t" data-th="소요시간">32분</td><td data-th="구분"><span class="bd bd-local">지자체 제안</span></td><td data-th="근거와 전제">원주시와 양평군이 국토교통부에 낸 제안의 수치입니다.</td></tr><tr><td data-th="구간">지평~청량리</td><td class="t" data-th="소요시간">1시간 21분</td><td data-th="구분"><span class="bd bd-now">작성자 확인</span></td><td data-th="근거와 전제">이 페이지 작성자가 확인한 전철 소요시간입니다. 열차마다 다르니 최신 시간표를 확인해 주세요.</td></tr><tr class="is-est"><td data-th="구간">원주역~청량리 (전철)</td><td class="t" data-th="소요시간">약 1시간 53분</td><td data-th="구분"><span class="bd bd-est">추정</span></td><td data-th="근거와 전제">갈아타지 않고 직결 운행하며 기다리는 시간이 없다고 가정한 단순 합산입니다.</td></tr><tr><td data-th="구간">비교: 원주역~청량리 (KTX-이음)</td><td class="t" data-th="소요시간">48~59분</td><td data-th="구분"><span class="bd bd-now">현재 시간표</span></td><td data-th="근거와 전제">지금 다니는 열차입니다. 전철은 빠르기보다 요금과 중간 정차역 면에서 다른 선택지가 됩니다.</td></tr></tbody></table></div><h3>운행계통</h3><div class="tbl"><table class="ops"><thead><tr><th>구분</th><th>내용</th><th>확인된 정도</th></tr></thead><tbody><tr><td data-th="구분">제안된 계통</td><td data-th="내용">지평까지 오는 경의중앙선 전동차를 원주역까지 운행합니다. 일신, 양동, 서원주를 거칩니다.</td><td data-th="확인된 정도">원주투데이 보도(2026년 11월)입니다.</td></tr><tr><td data-th="구분">운행 횟수</td><td data-th="내용">편도 하루 9회가 제안됐습니다. 이 횟수라면 배차 간격은 1~2시간대가 됩니다. <span class="bd bd-est">추정</span></td><td data-th="확인된 정도">제안 단계의 수치이고 확정된 것이 아닙니다.</td></tr><tr><td data-th="구분">지평역 전철</td><td data-th="내용">2017년 개통 당시 편도 하루 4회였습니다. 양평군이 연장 비용을 부담해 성사됐습니다.</td><td data-th="확인된 정도">경기일보 보도(2017년 1월)입니다. 지금 횟수는 시간표에서 확인해 주세요.</td></tr></tbody></table></div><h3>확인할 점</h3><ul><li>12월 4일 강원도가 밝힌 제5차 계획안 반영 사업 7개에 이 사업은 없습니다. 추가검토사업에 들어갔는지는 확인하지 못했습니다.</li><li>두 시·군은 국가계획에 실리지 않으면 철도운영계획 변경을 함께 건의하기로 했습니다. 2026년 11월 17일에는 우호교류 협약을 맺고 공동 대응을 다시 확인했습니다.</li><li>경기도의회에서는 경기도와 강원특별자치도가 함께 나서야 한다는 주문이 나왔습니다.</li></ul><div class="src"><h3>출처</h3><ul><li><a href="https://www.wonjutoday.co.kr/news/articleView.html?idxno=213542" rel="noopener" target="_blank">원주투데이, 수도권 광역철도 원주 연결 총력전 (2026.11)</a></li><li><a href="https://www.redaily.co.kr/news/articleView.html?idxno=10211" rel="noopener" target="_blank">철도경제신문, 지평~원주 연장 원주·양평 협력 (2024.9)</a></li><li><a href="https://www.sentv.co.kr/article/view/sentv202611170240" rel="noopener" target="_blank">서울경제TV, 원주·양평 우호교류 협약 (2026.11.17)</a></li><li><a href="https://www.korearailroad.kr/news/articleView.html?idxno=222667" rel="noopener" target="_blank">한국철도일보, 경기도의회 지평~원주 연장 협력 주문 (2026.11)</a></li><li><a href="https://kyeonggi.com/article/201701230902118" rel="noopener" target="_blank">경기일보, 지평역 전철 개통 (2017.1)</a></li><li><a href="https://view.asiae.co.kr/article/2026120414361019148" rel="noopener" target="_blank">아시아경제, 강원 7개 사업 계획안 반영 (2026.12.4)</a></li><li><a href="https://www.korail.com" rel="noopener" target="_blank">코레일 승차권 예매·시간표 (최신 시간표 확인)</a></li></ul></div></section>
+<section class="notice" style="margin-top:24px">
+<h2>안내 및 면책사항</h2>
+<p>본 사이트는 원주 지역에 관한 정보 공유를 목적으로 운영하는 비공식 정보 페이지입니다. 공개된 자료와 언론 보도를 바탕으로 정리한 참고 정보이며, 정부·지자체·관계기관의 공식 입장을 대변하지 않습니다.</p>
+<p>계획·검토 단계의 사업은 노선, 세대수, 사업비, 일정 등이 변경되거나 취소될 수 있습니다. 부동산 가치 상승이나 사업 실현을 보장하지 않으며, 중요한 사항은 반드시 관계기관의 최신 공고와 공식 자료를 확인하시기 바랍니다.</p>
+</section>
+<footer style="padding:18px 0;color:var(--muted);font-size:12px">© 원주 지역 정보 포털 · 정보제공용이며 공신력은 제한적입니다.</footer>
+</main></body></html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://root-riverside.github.io/wonju-rail-info/sitemap.xml

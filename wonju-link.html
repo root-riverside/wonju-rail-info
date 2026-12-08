@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14213D"><meta name="description" content="원주역과 만종역을 잇는 연결선 구상">
+<title>원주연결선 | 원주 교통 정보</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14213D; --ground:#EEF1F4; --paper:#fff; --rule:#D3D9E0; --muted:#566275;
+  --blue:#0054A6; --amber:#F2A900; --amber-bg:#FFF4D1; --amber-ink:#4A3000;
+  --c:#14213D;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,.tab:focus-visible,.map-scroll:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* 머리: 역명판 */
+.top{background:var(--ink);padding:28px 0 30px}
+.sign{background:var(--paper);border-radius:6px;overflow:hidden;box-shadow:0 0 0 3px #ffffff22}
+.sign-for{margin:0;padding:22px 28px 0;font-size:14px;font-weight:600;color:var(--muted)}
+.sign h1{margin:6px 0 0;padding:0 28px;font-size:clamp(30px,6vw,54px);line-height:1.18;font-weight:700;letter-spacing:-.02em}
+.sign-lead{margin:14px 0 24px;padding:0 28px;max-width:40em;color:#33405a}
+.sign-band{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--blue);color:#fff;
+  padding:10px 20px;font-size:14px;font-weight:600}
+.sign-band .asof{font-weight:500;opacity:.92;text-align:center}
+.sign-band .dir{white-space:nowrap}
+
+main.wrap{padding-top:26px;padding-bottom:56px}
+
+/* 표기 읽는 법 */
+.key{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:16px 20px 12px}
+.key h2{margin:0 0 8px;font-size:16px}
+.key ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:4px 24px}
+.key li{display:flex;gap:10px;align-items:baseline;font-size:14px;color:#33405a;padding:4px 0}
+.key .bd{flex:none;min-width:84px;justify-content:center}
+
+/* 구분 배지 */
+.bd{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;line-height:1;padding:5px 9px;border-radius:99px;
+  border:1.5px solid;white-space:nowrap;vertical-align:middle}
+.bd-now{background:var(--ink);border-color:var(--ink);color:#fff}
+.bd-off{background:#fff;border-color:var(--blue);color:var(--blue)}
+.bd-plan{background:#fff;border-color:#1E8E5A;color:#14653F}
+.bd-local{background:#fff;border-color:#6B4BB8;color:#4E3590}
+.bd-est{border:1.5px dashed #8A5A00;color:var(--amber-ink);font-weight:700;
+  background:repeating-linear-gradient(135deg,#FFE9A8 0 4px,#F7D36B 4px 6px)}
+.bd-none{background:#F1F3F6;border-color:#C3CAD4;color:var(--muted)}
+
+/* 탭 */
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;margin:22px -20px 0;padding:10px 20px;
+  background:var(--ground);border-bottom:1px solid var(--rule);scrollbar-width:thin}
+.tab{flex:none;display:flex;flex-direction:column;gap:1px;text-decoration:none;color:var(--ink);background:var(--paper);
+  border:1px solid var(--rule);border-top:5px solid var(--c);border-radius:4px;padding:7px 13px 8px;min-width:104px}
+.tab-name{font-weight:700;font-size:15px;line-height:1.35;white-space:nowrap}
+.tab-st{font-size:12.5px;color:var(--muted);line-height:1.3}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);border-top-color:var(--c);color:#fff}
+.tab[aria-selected=true] .tab-st{color:#C9D2E0}
+.tab:hover{border-color:var(--ink)}
+
+/* 패널 */
+.panel{background:var(--paper);border:1px solid var(--rule);border-top:5px solid var(--c);border-radius:6px;
+  padding:clamp(18px,3.4vw,34px);margin-top:18px;scroll-margin-top:84px}
+.js .panel[hidden]{display:none}
+.panel-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.panel h2{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.25;letter-spacing:-.01em}
+.chip{font-size:13px;font-weight:700;color:#fff;background:var(--c);padding:4px 11px;border-radius:99px}
+.lead{margin:12px 0 0;max-width:44em;font-size:17px;color:#2A3650}
+.panel h3{margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--rule);font-size:18px}
+.panel p{max-width:46em}
+.panel ul{margin:8px 0;padding-left:20px;max-width:46em}
+.panel li{margin:6px 0}
+.fine{font-size:14.5px;color:#3C4861;background:#F5F7F9;border-left:4px solid var(--rule);padding:10px 14px;margin:14px 0 0;border-radius:0 4px 4px 0}
+
+/* 노선도 */
+.map{margin:22px 0 0;border:1px solid var(--rule);border-radius:4px;background:#FBFCFD}
+.map-scroll{overflow-x:auto}
+.map svg{display:block;width:100%;min-width:720px;height:auto;font-family:inherit}
+.map-hint{display:none;margin:0;padding:2px 14px 0;font-size:12.5px;color:var(--muted)}
+.ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ln-butt{stroke-linecap:butt}
+.halo{paint-order:stroke;stroke:#FBFCFD;stroke-width:4px;stroke-linejoin:round}
+.panel .legend{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;max-width:none;padding:10px 14px 4px;border-top:1px solid var(--rule);font-size:13px;color:#33405a}
+.legend li{display:flex;align-items:center;gap:7px;margin:0}
+.legend svg{width:34px;height:auto;min-width:0;flex:none}
+.legend svg.sw-st{width:18px}
+.map figcaption{padding:2px 14px 10px;font-size:13px;color:var(--muted)}
+
+/* 핵심 수치 */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:22px 0 0;border-top:2px solid var(--ink)}
+.facts>div{padding:11px 14px 12px 0;border-bottom:1px solid var(--rule)}
+.facts dt{font-size:13px;color:var(--muted)}
+.facts dd{margin:1px 0 0;font-weight:700;font-size:16.5px;line-height:1.45}
+
+/* 표 */
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--muted);padding:8px 12px 8px 0;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:11px 12px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.times td:first-child,.ops td:first-child,.sum td:first-child{font-weight:600;min-width:9.5em}
+.times td.t{font-weight:700;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.times td:nth-child(3){white-space:nowrap}
+.times td:last-child,.ops td:last-child{color:#3C4861;font-size:14.5px}
+.times tr.is-est td{background:var(--amber-bg)}
+.times tr.is-est td:first-child{box-shadow:inset 4px 0 0 var(--amber);padding-left:12px}
+.ops td:nth-child(2){min-width:16em}
+.sum td:last-child{white-space:nowrap}
+.sum a{font-weight:700}
+
+/* 절차 */
+.panel .steps{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;counter-reset:s;max-width:none}
+.steps li{counter-increment:s;flex:1 1 118px;margin:0;border:1px solid var(--rule);border-radius:4px;padding:8px 10px;font-weight:600;font-size:14.5px;line-height:1.4;background:#fff}
+.steps li::before{content:counter(s);display:block;font-size:12.5px;color:var(--muted);font-weight:700}
+.steps li.done{background:var(--ink);border-color:var(--ink);color:#fff}
+.steps li.done::before{color:#C9D2E0}
+.steps small{display:block;font-weight:400;font-size:12.5px;opacity:.85}
+
+/* 출처 */
+.src h3{font-size:15px;margin-top:30px}
+.panel .src ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 18px;max-width:none}
+.src li{margin:0;font-size:13.5px}
+
+/* 면책 */
+.notice{margin-top:26px;padding:20px 22px;border:1px solid var(--rule);border-radius:6px;background:#F7F8FA}
+.notice h2{margin:0 0 6px;font-size:18px}
+.notice p{margin:8px 0;font-size:14.5px;color:#3C4861;max-width:52em}
+
+.foot{background:var(--ink);color:#C9D2E0;padding:26px 0;font-size:13.5px}
+.foot p{margin:4px 0}.foot b{color:#fff}
+
+@media (max-width:760px){
+  .facts{grid-template-columns:1fr 1fr}
+  .map-hint{display:block}
+  .sign-band{flex-wrap:wrap;justify-content:center;font-size:13px}
+  .sign-band .asof{order:3;flex-basis:100%}
+  .sign-for,.sign h1,.sign-lead{padding-left:20px;padding-right:20px}
+}
+@media (max-width:640px){
+  table,thead,tbody,tr,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  tr{border-bottom:1px solid var(--rule);padding:10px 0}
+  td{border:0;padding:2px 0}
+  td[data-th]::before{content:attr(data-th);display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:4px}
+  td:first-child[data-th]::before{display:none}
+  .times td:first-child,.ops td:first-child,.sum td:first-child{font-size:16px;min-width:0}
+  .ops td:nth-child(2){min-width:0}
+  .times td.t,.times td:nth-child(3){display:inline-block;vertical-align:middle;margin:4px 10px 2px 0}
+  .times td.t::before,.times td:nth-child(3)::before{display:none}
+  .times tr.is-est{background:var(--amber-bg);box-shadow:inset 4px 0 0 var(--amber);padding-left:12px;padding-right:8px}
+  .times tr.is-est td{background:none}
+  .times tr.is-est td:first-child{box-shadow:none;padding-left:0}
+  .sum td:last-child{white-space:normal}
+}
+@media (max-width:420px){.facts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  .tabs{display:none}.js .panel[hidden]{display:block}.top{background:none;padding:0}
+  .panel{break-inside:avoid-page}
+}
+
+
+
+.site-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.site-nav a{display:inline-block;padding:7px 12px;border:1px solid var(--rule);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.site-nav a[aria-current=page]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.portal-hero{background:linear-gradient(135deg,#14213D,#174D75);color:#fff;border-radius:12px;padding:30px;margin-bottom:22px}
+.portal-hero h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:0 0 10px}
+.portal-hero p{margin:0;color:#e2eaf4}
+.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.portal-card{display:block;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:20px;color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.portal-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px #14213d18}
+.portal-card h2{font-size:20px;margin:0 0 7px}
+.portal-card p{margin:0;color:var(--muted);font-size:14px}
+.portal-card .go{display:inline-block;margin-top:14px;color:var(--blue);font-weight:700;font-size:13px}
+.property-map{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--rule)}
+.map-caption{font-size:13px;color:var(--muted);margin:9px 0 20px}
+.property-table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+.property-table th,.property-table td{padding:10px 9px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.property-table th{background:#f2f5f8;white-space:nowrap}
+.status{display:inline-block;padding:3px 8px;border-radius:99px;font-size:12px;font-weight:700}
+.status.live{background:#d9f7ee;color:#08785c}.status.build{background:#fff0c2;color:#875900}
+.status.plan{background:#eee4ff;color:#6845a2}.status.school{background:#d9f1ff;color:#12668e}
+.note-box{padding:15px;background:#f5f7fa;border-left:4px solid #607d9b;border-radius:5px;color:#435066;font-size:13px}
+@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.portal-hero{padding:22px}.property-table{font-size:12px}.property-table th,.property-table td{padding:8px 6px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-73W8GZMNK0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-73W8GZMNK0');
+  document.addEventListener('click', function(e) {
+    const link = e.target.closest('a[data-track]');
+    if (link && typeof gtag === 'function') {
+      gtag('event', 'navigation_click', {
+        link_text: link.textContent.trim(),
+        link_url: link.href,
+        page_location: location.href
+      });
+    }
+  });
+</script>
+</head><body>
+<header class="top"><div class="wrap"><div class="sign">
+<p class="sign-for">원주 지역 정보 포털 · 비공식 정보 공유</p>
+<h1>원주, 어디까지 바뀔까?</h1>
+<p class="sign-lead">교통 · 부동산 · 도시개발 정보를 공개자료를 바탕으로 정리합니다.</p>
+<div class="sign-band"><span class="dir">WONJU LOCAL INFO</span><span class="asof">2026년 12월 기준</span></div>
+</div></div></header>
+<main class="wrap" style="padding-top:18px;padding-bottom:56px">
+<nav class="site-nav" aria-label="주요 메뉴">
+<a href="index.html" data-track >홈</a>
+<a href="transport.html" data-track aria-current=page>교통 호재</a>
+<a href="property.html" data-track >부동산</a>
+<a href="development.html" data-track >지역 개발</a>
+</nav>
+<p><a href="transport.html">← 교통 호재 목록으로</a></p><section aria-labelledby="tab-wonju-link" class="panel" id="wonju-link" role="tabpanel" style="--c:#E8590C"><div class="panel-head"><h2>원주연결선</h2><span class="chip" style="--c:#E8590C">계획안 재반영</span></div><p class="lead">원주역과 만종역 사이를 잇는 짧은 연결선입니다. 제5차 계획안에는 6.0km로 실렸습니다. 지금은 중앙선만 지나는 원주역을 강릉선과 직접 이어, 충북선을 거쳐 올라온 목포~강릉 열차가 방향을 바꾸지 않고 강릉으로 가게 하려는 사업입니다. 제4차 계획에 실렸다가 2025년 예비타당성조사 대상 선정에서 떨어졌고, 제5차 계획안에 다시 올라왔습니다.</p><figure class="map"><div aria-label="노선도, 좌우로 스크롤 가능" class="map-scroll" role="group" tabindex="0"><svg aria-label="원주연결선 구상도" role="img" viewbox="0 0 900 370" xmlns="http://www.w3.org/2000/svg"><title>원주연결선 구상도</title><desc>서원주, 만종, 원주역이 이루는 삼각형에서 원주역과 만종역 사이를 잇는 원주연결선 계획을 나타낸 개략도</desc><defs><pattern height="6" id="hatch" patterntransform="rotate(45)" patternunits="userSpaceOnUse" width="6"><rect fill="#FFE9A8" height="6" width="6"></rect><rect fill="#F7D36B" height="6" width="2.2"></rect></pattern></defs><path class="ln" d="M300,180 L170,110 L120,110" stroke="#3F4C5F" stroke-width="6"></path><polygon fill="#3F4C5F" points="113.0,110.0 127.8,104.2 127.8,115.8"></polygon><path class="ln" d="M300,180 L170,250 L120,250" stroke="#0054A6" stroke-width="6"></path><path class="ln ln-in" d="M300,180 L170,250 L120,250" stroke="#fff" stroke-dasharray="6 7" stroke-width="2.4"></path><polygon fill="#0054A6" points="113.0,250.0 127.8,244.2 127.8,255.8"></polygon><path class="ln" d="M300,180 L570,275" stroke="#3F4C5F" stroke-width="6"></path><path class="ln" d="M570,275 L740,330" stroke="#3F4C5F" stroke-width="6"></path><polygon fill="#3F4C5F" points="746.7,332.2 730.8,333.1 734.4,322.0"></polygon><path class="ln" d="M300,180 L570,95" stroke="#8793A3" stroke-width="6"></path><path class="ln" d="M570,95 L790,62" stroke="#8793A3" stroke-width="6"></path><polygon fill="#8793A3" points="796.9,61.0 783.1,68.9 781.4,57.4"></polygon><path class="ln ln-butt" d="M570,275 L570,95" stroke="#E8590C" stroke-dasharray="11 6" stroke-width="6"></path><path class="ln ln-butt" d="M690,77 L720,26" stroke="#1E8E5A" stroke-dasharray="11 6" stroke-width="5"></path><polygon fill="#1E8E5A" points="723.5,20.0 721.1,35.7 711.0,29.8"></polygon><circle cx="300" cy="180" fill="#fff" r="6.5" stroke="#14213D" stroke-width="3"></circle><text class="halo" fill="#14213D" font-size="13" font-weight="600" text-anchor="middle" x="300" y="166">서원주</text><circle cx="570" cy="95" fill="#fff" r="6.5" stroke="#14213D" stroke-width="3"></circle><text class="halo" fill="#14213D" font-size="13" font-weight="600" text-anchor="middle" x="570" y="81">만종</text><circle cx="570" cy="275" fill="#fff" r="11.5" stroke="#14213D" stroke-width="4"></circle><circle cx="570" cy="275" fill="#F2A900" r="5" stroke="#14213D" stroke-width="1.5"></circle><text class="halo" fill="#14213D" font-size="15" font-weight="700" text-anchor="middle" x="570" y="308">원주역</text><text class="halo" fill="#566275" font-size="11.5" font-weight="500" text-anchor="start" x="116" y="98.0">청량리 방면 (중앙선)</text><text class="halo" fill="#566275" font-size="11.5" font-weight="500" text-anchor="start" x="116" y="272.0">여주·수서 방면 (공사 중)</text><text class="halo" fill="#566275" font-size="11.5" font-weight="500" text-anchor="end" x="800" y="90.0">횡성·평창·강릉 방면</text><text class="halo" fill="#566275" font-size="11.5" font-weight="500" text-anchor="start" x="752" y="342.0">제천·안동·부전 방면</text><text class="halo" fill="#566275" font-size="11.5" font-weight="500" text-anchor="start" x="752" y="356.5">충북선·청주공항·목포</text><text class="halo" fill="#1E8E5A" font-size="11" font-weight="600" text-anchor="start" x="734" y="22">춘천 방면 (춘원선 계획안,</text><text class="halo" fill="#1E8E5A" font-size="11" font-weight="600" text-anchor="start" x="734" y="36">접속 위치 미정)</text><text class="halo" fill="#E8590C" font-size="13" font-weight="700" text-anchor="start" x="586" y="178">원주연결선</text><text class="halo" fill="#E8590C" font-size="11.5" font-weight="600" text-anchor="start" x="586" y="194.0">5차 계획안 6.0km</text><text class="halo" fill="#566275" font-size="11.5" font-weight="500" text-anchor="end" x="420" y="250.0">중앙선</text><text class="halo" fill="#566275" font-size="11.5" font-weight="500" text-anchor="end" x="420" y="128.0">강릉선</text></svg></div><p class="map-hint">노선도는 좌우로 밀어서 볼 수 있습니다.</p><ul class="legend"><li><svg aria-hidden="true" viewbox="0 0 34 10"><path d="M2,5 L32,5" stroke="#3F4C5F" stroke-linecap="round" stroke-width="5"></path></svg><span>운행 중인 선로</span></li><li><svg aria-hidden="true" viewbox="0 0 34 10"><path d="M2,5 L32,5" stroke="#0054A6" stroke-linecap="round" stroke-width="5"></path><path d="M3,5 L31,5" stroke="#fff" stroke-dasharray="5 5" stroke-width="1.6"></path></svg><span>공사 중</span></li><li><svg aria-hidden="true" viewbox="0 0 34 10"><path d="M1,5 L33,5" stroke-dasharray="8 5" stroke-width="5" style="stroke:var(--c)"></path></svg><span>국가계획안 반영 (노선 미확정)</span></li><li><svg aria-hidden="true" class="sw-st" viewbox="0 0 22 22"><circle cx="11" cy="11" fill="#fff" r="8" stroke="#14213D" stroke-width="3.2"></circle><circle cx="11" cy="11" fill="#F2A900" r="3.6" stroke="#14213D" stroke-width="1"></circle></svg><span>원주역</span></li></ul><figcaption>역 사이 간격과 방향은 실제와 다른 개략도입니다.</figcaption></figure><dl class="facts"><div><dt>구간</dt><dd>원주역~만종역</dd></div><div><dt>연장</dt><dd>6.0km (5차 계획안)</dd></div><div><dt>사업비</dt><dd>1,212억 원</dd></div><div><dt>단계</dt><dd>5차 계획안 재반영</dd></div><div><dt>역할</dt><dd>목포~강릉 직결, 춘원선 연계</dd></div><div><dt>개통 목표</dt><dd>없음</dd></div></dl><h3>목포~강릉 직결 경로</h3><p>충북선 고속화가 끝나면 목포에서 강릉까지 갈아타지 않고 가는 열차를 넣는다는 것이 정부 기본계획입니다. 이 열차는 봉양에서 중앙선으로 올라와 원주역을 지납니다. 원주연결선은 이 열차가 서원주역에서 방향을 바꾸지 않아도 되게 하는 구간입니다.</p><figure class="map"><div aria-label="목포~강릉 경로도, 좌우로 스크롤 가능" class="map-scroll" role="group" tabindex="0"><svg aria-label="목포~강릉 직결 경로와 원주역" role="img" viewbox="0 0 900 275" xmlns="http://www.w3.org/2000/svg"><title>목포~강릉 직결 경로와 원주역</title><desc>목포에서 광주송정, 익산, 서대전, 조치원, 청주공항, 충주, 봉양을 거쳐 원주역에 닿고, 원주연결선으로 만종을 지나 강릉까지 가는 경로의 개략도. 연결선이 없으면 서원주역에서 진행 방향을 바꾼다.</desc><defs><pattern height="6" id="hatch-wl" patterntransform="rotate(45)" patternunits="userSpaceOnUse" width="6"><rect fill="#FFE9A8" height="6" width="6"></rect><rect fill="#F7D36B" height="6" width="2.2"></rect></pattern></defs><path class="ln" d="M60,150 L690,150" stroke="#3F4C5F" stroke-width="6"></path><path class="ln" d="M768,150 L846,150" stroke="#8793A3" stroke-width="6"></path><path class="ln" d="M690,150 L729,78" stroke="#3F4C5F" stroke-width="4"></path><path class="ln" d="M729,78 L768,150" stroke="#8793A3" stroke-width="4"></path><path class="ln ln-butt" d="M690,150 L768,150" stroke="#E8590C" stroke-dasharray="11 6" stroke-width="6"></path><circle cx="60" cy="150" fill="#fff" r="6.5" stroke="#14213D" stroke-width="3"></circle><text class="halo" fill="#14213D" font-size="13" font-weight="600" text-anchor="middle" x="60" y="175">목포</text><circle cx="138" cy="150" fill="#fff" r="6.5" stroke="#14213D" stroke-width="3"></circle><text class="halo" fill="#14213D" font-size="13" font-weight="600" text-anchor="middle" x="138" y="175">광주송정</text><circle cx="216" cy="150" fill="#fff" r="6.5" stroke="#14213D" stroke-width="3"></circle><text class="halo" fill="#14213D" font-size="13" font-weight="600" text-anchor="middle" x="216" y="175">익산</text><circle cx="294" cy="150" fill="#fff" r="6.5" stroke="#14213D" stroke-width="3"></circle><text class="halo" fill="#14213D" font-size="13" font-weight="600" text-anchor="middle" x="294" y="175">서대전</text><circle cx="372" cy="150" fill="#fff" r="6.5" stroke="#14213D" stroke-width="3"></circle><text class="halo" fill="#14213D" font-size="13" font-weight="600" text-anchor="middle" x="372" y="175">조치원</text><circle cx="450" cy="150" fill="#fff" r="6.5" stroke="#14213D" stroke-width="3"></circle><text class="halo" fill="#14213D" font-size="13" font-weight="600" text-anchor="middle" x="450" y="175">청주공항</text><circle cx="528" cy="150" fill="#fff" r="6.5" stroke="#14213D" stroke-width="3"></circle><text class="halo" fill="#14213D" font-size="13" font-weight="600" text-anchor="middle" x="528" y="175">충주</text><circle cx="606" cy="150" fill="#fff" r="6.5" stroke="#14213D" stroke-width="3"></circle><text class="halo" fill="#14213D" font-size="13" font-weight="600" text-anchor="middle" x="606" y="175">봉양</text><circle cx="768" cy="150" fill="#fff" r="6.5" stroke="#14213D" stroke-width="3"></circle><text class="halo" fill="#14213D" font-size="13" font-weight="600" text-anchor="middle" x="768" y="175">만종</text><circle cx="846" cy="150" fill="#fff" r="6.5" stroke="#14213D" stroke-width="3"></circle><text class="halo" fill="#14213D" font-size="13" font-weight="600" text-anchor="middle" x="846" y="175">강릉</text><circle cx="729" cy="78" fill="#fff" r="6.5" stroke="#14213D" stroke-width="3"></circle><text class="halo" fill="#14213D" font-size="13" font-weight="600" text-anchor="middle" x="729" y="62">서원주</text><text class="halo" fill="#566275" font-size="11" font-weight="500" text-anchor="start" x="746" y="76">연결선이 없으면 여기서</text><text class="halo" fill="#566275" font-size="11" font-weight="500" text-anchor="start" x="746" y="90">진행 방향을 바꿈</text><circle cx="690" cy="150" fill="#fff" r="11.5" stroke="#14213D" stroke-width="4"></circle><circle cx="690" cy="150" fill="#F2A900" r="5" stroke="#14213D" stroke-width="1.5"></circle><text class="halo" fill="#14213D" font-size="15" font-weight="700" text-anchor="middle" x="690" y="183">원주역</text><text class="halo" fill="#566275" font-size="11.5" font-weight="500" text-anchor="middle" x="216" y="136">호남고속선·호남선·경부선</text><text class="halo" fill="#566275" font-size="11.5" font-weight="500" text-anchor="middle" x="411" y="136">충북선</text><text class="halo" fill="#566275" font-size="11.5" font-weight="500" text-anchor="middle" x="646" y="136">중앙선</text><text class="halo" fill="#566275" font-size="11.5" font-weight="500" text-anchor="middle" x="812" y="136">강릉선</text><text class="halo" fill="#E8590C" font-size="12.5" font-weight="700" text-anchor="middle" x="729" y="203">원주연결선</text><text class="halo" fill="#E8590C" font-size="11" font-weight="600" text-anchor="middle" x="729" y="218">계획안 6.0km</text><path d="M452,188 L452,194 L604,194 L604,188" fill="none" stroke="#0054A6" stroke-width="1.5"></path><text class="halo" fill="#0054A6" font-size="11.5" font-weight="700" text-anchor="end" x="444" y="214">충북선 고속화 85.5km</text><text class="halo" fill="#0054A6" font-size="11" font-weight="500" text-anchor="end" x="444" y="228.5">2031년 개통 목표</text><rect fill="#fff" height="21" rx="10.5" stroke="#0054A6" stroke-width="1.5" width="178" x="452" y="201.5"></rect><text fill="#0054A6" font-size="11.5" x="462" y="216"><tspan font-weight="700">청주공항~봉양 41분</tspan><tspan dx="6" fill="#0054A6" font-size="11.0" font-weight="500">공식 발표</tspan></text><path d="M452,232 L452,238 L688,238 L688,232" fill="none" stroke="#8A5A00" stroke-dasharray="4 2.5" stroke-width="1.5"></path><rect fill="url(#hatch-wl)" height="21" rx="10.5" stroke="#8A5A00" stroke-dasharray="4 2.5" stroke-width="1.5" width="184" x="478" y="245.5"></rect><text fill="#4A3000" font-size="11.5" x="488" y="260"><tspan font-weight="700">원주역~청주공항 약 1시간</tspan><tspan dx="6" fill="#4A3000" font-size="11.0" font-weight="500">추정</tspan></text><rect fill="#fff" height="21" rx="10.5" stroke="#0054A6" stroke-width="1.5" width="190" x="54" y="34.5"></rect><text fill="#0054A6" font-size="11.5" x="64" y="49"><tspan font-weight="700">목포~강릉 4시간 26분</tspan><tspan dx="6" fill="#0054A6" font-size="11.0" font-weight="500">공식 발표</tspan></text><text class="halo" fill="#566275" font-size="11" font-weight="500" text-anchor="start" x="56" y="74">KTX-이음 하루 5회 (충북선 고속화 기본계획)</text></svg></div><p class="map-hint">노선도는 좌우로 밀어서 볼 수 있습니다.</p><ul class="legend"><li><svg aria-hidden="true" viewbox="0 0 34 10"><path d="M2,5 L32,5" stroke="#3F4C5F" stroke-linecap="round" stroke-width="5"></path></svg><span>운행 중인 선로</span></li><li><svg aria-hidden="true" viewbox="0 0 34 10"><path d="M1,5 L33,5" stroke-dasharray="8 5" stroke-width="5" style="stroke:var(--c)"></path></svg><span>국가계획안 반영 (노선 미확정)</span></li><li><svg aria-hidden="true" class="sw-st" viewbox="0 0 22 22"><circle cx="11" cy="11" fill="#fff" r="8" stroke="#14213D" stroke-width="3.2"></circle><circle cx="11" cy="11" fill="#F2A900" r="3.6" stroke="#14213D" stroke-width="1"></circle></svg><span>원주역</span></li><li><svg aria-hidden="true" viewbox="0 0 34 14"><rect fill="#FFE9A8" height="12" rx="6" stroke="#8A5A00" stroke-dasharray="3 2" stroke-width="1.3" width="32" x="1" y="1"></rect></svg><span>추정 (공식 수치 아님)</span></li></ul><figcaption>경유 노선은 충북선 고속화 기본계획 관련 보도를 따랐습니다. 정차역은 정해지지 않았고, 역 사이 간격과 방향은 실제와 다른 개략도입니다.</figcaption></figure><h3>연결선의 한쪽 끝은 원주역입니다</h3><div class="tbl"><table class="ops"><thead><tr><th>시점</th><th>발표된 구간과 규모</th><th>결과</th></tr></thead><tbody><tr><td data-th="시점">2021년 6월<br/>제4차 국가철도망 계획</td><td data-th="발표된 구간과 규모">원주~만종, 복선전철 6.6km, 6,371억 원</td><td data-th="결과">계획에 반영됐습니다.</td></tr><tr><td data-th="시점">2022년 6월<br/>사전타당성조사 발주</td><td data-th="발표된 구간과 규모">국가철도공단은 "원주역과 만종역까지" 6.6km 복선전철이라고 밝혔습니다.</td><td data-th="결과">12개월 용역 뒤 예비타당성조사로 넘어갈 계획이었습니다.</td></tr><tr><td data-th="시점">2025년 4월<br/>예비타당성조사 대상 신청</td><td data-th="발표된 구간과 규모">중앙선 원주역~강릉선 만종역, 단선전철 4.0km, 1,200억 원으로 줄였습니다.</td><td data-th="결과">4월 30일 기획재정부 재정사업평가위원회에서 대상사업에 선정되지 못했습니다.</td></tr><tr><td data-th="시점">2026년 12월<br/>제5차 계획안</td><td data-th="발표된 구간과 규모">원주역~만종역, 6.0km, 1,212억 원. 단선인지 복선인지는 보도에 나오지 않았습니다.</td><td data-th="결과">공청회안에 재반영됐고, 확정·고시 전입니다.</td></tr></tbody></table></div><p>네 번 모두 한쪽 끝을 원주역으로 적었습니다. 서원주역을 끝으로 잡은 안은 찾지 못했습니다.</p><p class="fine">선로가 원주역 구내에서 바로 시작하는지, 원주역 북쪽 중앙선에서 갈라지는지는 공개된 설계가 없습니다. 2021년 원주투데이는 "서원주역과 원주역 사이에서 만종역까지"라고 썼습니다. 어느 쪽이든 봉양·제천 쪽에서 올라온 열차는 원주역을 먼저 지난 뒤 연결선으로 들어갑니다. <span class="bd bd-est">추정</span> 선로 배치를 보고 판단한 것입니다.</p><h3>타당성 조사에서 걸린 부분</h3><ul><li>원주역은 처음부터 구간에 들어 있었습니다. 2025년에 대상사업 선정에서 떨어진 안도 원주역~만종역이었습니다.</li><li>연결선이 없어도 목포~강릉 열차는 다닐 수 있습니다. 국가철도공단 관계자는 이 경우 서원주역에서 진행 방향을 바꿔야 한다고 설명했고, 연결선이 있고 없고의 시간 차이는 10분쯤으로 보도됐습니다 (충주MBC, 2025년 5월).</li><li>같은 보도에 따르면 이 연결선은 원래 충북선 고속화 사업에 들어 있다가, 기획재정부 검토에서 사업비를 줄이려고 빠졌습니다.</li><li>강원도는 탈락 뒤 계획을 고쳐 다시 신청하겠다고 밝혔습니다. 제5차 계획안에서는 춘원선 연계가 역할에 더해졌습니다.</li><li><span class="bd bd-est">추정</span> 그래서 쟁점은 원주역을 넣느냐가 아니라, 줄어드는 시간과 늘어나는 이용객을 편익으로 얼마나 인정받느냐로 보입니다. 원주역 정차와 춘원선 직결은 편익을 키우는 쪽입니다. 비용 대비 편익(B/C) 수치는 공개된 것이 없습니다.</li></ul><h3>소요시간</h3><div class="tbl"><table class="times"><thead><tr><th>구간</th><th>소요시간</th><th>구분</th><th>근거와 전제</th></tr></thead><tbody><tr><td data-th="구간">목포~강릉 (충북선 경유)</td><td class="t" data-th="소요시간">4시간 26분</td><td data-th="구분"><span class="bd bd-off">공식 발표</span></td><td data-th="근거와 전제">2023년 12월 충북선 고속화 기본계획이 고시될 때 충북도가 밝힌 수치입니다. 지금은 6시간 38분이라고 했습니다. 이 기본계획에 원주연결선은 들어 있지 않습니다.</td></tr><tr><td data-th="구간">청주공항~봉양</td><td class="t" data-th="소요시간">41분</td><td data-th="구분"><span class="bd bd-off">공식 발표</span></td><td data-th="근거와 전제">같은 발표입니다. 지금은 1시간 11분입니다. 충북선 고속화는 2031년 개통 목표입니다.</td></tr><tr class="is-est"><td data-th="구간">원주역~청주공항</td><td class="t" data-th="소요시간">약 1시간</td><td data-th="구분"><span class="bd bd-est">추정</span></td><td data-th="근거와 전제">공식 41분에 원주역~봉양 약 15분을 더한 단순 합산입니다. 지금 KTX-이음이 원주~제천을 17~18분에 가고, 봉양은 제천 바로 앞 역입니다. 원주역에 서는 직결 열차가 생긴다고 가정했습니다. 이 구간은 연결선 없이도 갈 수 있습니다.</td></tr><tr><td data-th="구간">원주역~강릉</td><td class="t" data-th="소요시간">없음</td><td data-th="구분"><span class="bd bd-none">수치 없음</span></td><td data-th="근거와 전제">연결선을 지나는 열차의 운행계획이 없어 발표된 소요시간이 없습니다. 이 페이지에서도 추정하지 않았습니다.</td></tr></tbody></table></div><h3>운행계통</h3><div class="tbl"><table class="ops"><thead><tr><th>구분</th><th>내용</th><th>확인된 정도</th></tr></thead><tbody><tr><td data-th="구분">지금</td><td data-th="내용">원주역에는 중앙선 열차만 섭니다. 강릉선 KTX는 서원주에서 만종으로 가므로, 원주 시내에서 강릉으로 가려면 만종역이나 서원주역을 이용합니다.</td><td data-th="확인된 정도">현재 운행 상황입니다.</td></tr><tr><td data-th="구분">목포~강릉 직결</td><td data-th="내용">충북선 고속화 기본계획에 KTX-이음(EMU-260)이 목포~강릉을 하루 5회 다니는 것으로 실렸습니다. 보도된 경로는 목포~익산~서대전~조치원~청주공항~충주~봉양~원주~강릉입니다.</td><td data-th="확인된 정도">2023년 12월 고시된 기본계획의 수치입니다. 정차역과 시간표는 정해지지 않았습니다.</td></tr><tr><td data-th="구분">원주역 경유</td><td data-th="내용">봉양에서 중앙선으로 올라온 목포~강릉 열차는 원주역을 지납니다. 연결선이 있으면 원주역에서 만종으로 바로 가고, 없으면 서원주역까지 가서 진행 방향을 바꿉니다. 이 열차가 원주역에 서면 원주역에서 충주·청주공항·익산·광주·목포 방면과 강릉 방면을 갈아타지 않고 갈 수 있습니다. <span class="bd bd-est">추정</span></td><td data-th="확인된 정도">서원주역 방향 전환은 국가철도공단 관계자 설명으로 보도됐습니다. 원주역 정차 여부는 발표되지 않았고, 선로 배치를 보고 추정한 것입니다.</td></tr><tr><td data-th="구분">영남 방면</td><td data-th="내용">안동·부전 쪽에서 올라온 중앙선 열차도 원주역을 지나 만종, 강릉 방면으로 바로 갈 수 있게 됩니다.</td><td data-th="확인된 정도">선로가 이어진다는 뜻입니다. 운행계획은 발표되지 않았습니다.</td></tr><tr><td data-th="구분">춘원선</td><td data-th="내용">강원도는 연결선이 생기면 춘천~원주선과 강릉선이 환승 없이 세종·영남·호남과 이어진다고 설명했습니다 (2025년 4월). 제5차 계획안도 중앙선·강릉선·춘원선 연계를 역할로 들었습니다.</td><td data-th="확인된 정도">춘원선의 접속 위치는 정해지지 않았습니다.</td></tr><tr><td data-th="구분">정당 공약</td><td data-th="내용">2026년 5월 더불어민주당이 강릉~원주~충주~청주공항~익산~광주송정~목포를 잇는 강호축 철도망을 지방선거 공약으로 내고, 목포~강릉을 약 4시간 30분으로 제시했습니다. 오송연결선과 원주연결선으로 시간을 더 줄이는 방안도 검토한다고 했습니다.</td><td data-th="확인된 정도">공약입니다. 정부 문서에 실린 것은 충북선 고속화 기본계획(고시)과 제5차 계획안(확정 전)입니다.</td></tr></tbody></table></div><h3>확인할 점</h3><ul><li>연장이 발표마다 다릅니다. 제4차 계획과 2022년 발주는 6.6km, 2025년 예비타당성조사 대상 신청은 4.0km, 제5차 계획안은 6.0km입니다.</li><li>사업비도 다릅니다. 복선 6.6km는 6,371억 원, 단선 4.0km는 1,200억 원이었고, 제5차 계획안은 1,212억 원입니다.</li><li>2025년 4월 예비타당성조사 대상 선정에서 한 번 떨어졌습니다. 계획에 다시 실린 것이 곧 추진 확정은 아닙니다.</li><li>목포~강릉 직결은 연결선보다 충북선 고속화(2031년 개통 목표)에 먼저 달려 있습니다. 호남선과 충북선을 잇는 오송연결선도 변수로 꼽힙니다.</li><li>연결선이 생겨도 어떤 열차가 원주역에 설지는 코레일의 운행계획에 달려 있습니다.</li></ul><div class="src"><h3>출처</h3><ul><li><a href="https://www.kwnews.co.kr/article/20261204500283" rel="noopener" target="_blank">강원일보, 5차 계획안 강원 사업과 원주연결선 (2026.12.4)</a></li><li><a href="https://www.sentv.co.kr/article/view/sentv202612040214" rel="noopener" target="_blank">서울경제TV, 원주연결선·동해신항선 재반영 (2026.12.4)</a></li><li><a href="https://view.asiae.co.kr/article/2026120414361019148" rel="noopener" target="_blank">아시아경제, 강원 7개 사업 계획안 반영 (2026.12.4)</a></li><li><a href="https://www.etnews.com/20260519000299" rel="noopener" target="_blank">전자신문, 강호축 철도망 공약 (2026.5.19)</a></li><li><a href="https://chmbc.co.kr/article/0mR9y-G_26Ga" rel="noopener" target="_blank">충주MBC, 원주연결선 예타 대상 불발 (2025.5)</a></li><li><a href="https://www.kado.net/news/articleView.html?idxno=1308208" rel="noopener" target="_blank">강원도민일보, 원주연결선 예타 대상 탈락 (2025.4.30)</a></li><li><a href="https://www.dongbangilbo.co.kr/news/articleView.html?idxno=52648" rel="noopener" target="_blank">동방일보, 강원도 예타 선정 촉구와 4.0km 단선안 (2025.4.28)</a></li><li><a href="https://www.incheontoday.com/news/articleView.html?idxno=263267" rel="noopener" target="_blank">인천투데이, 목포~강릉 KTX-이음 경로 (2025.2)</a></li><li><a href="https://www.redaily.co.kr/news/articleView.html?idxno=6906" rel="noopener" target="_blank">철도경제신문, 충북선 고속화 기본계획 고시 (2023.12)</a></li><li><a href="https://www.kmib.co.kr/article/view.asp?arcid=0018935970" rel="noopener" target="_blank">국민일보, 충북선 고속화 소요시간 (2023.12)</a></li><li><a href="https://www.newsis.com/view/NISX20220623_0001918030" rel="noopener" target="_blank">뉴시스, 원주연결선 사전타당성조사 발주 (2022.6.23)</a></li><li><a href="http://www.snakorea.com/news/articleView.html?idxno=597147" rel="noopener" target="_blank">서울뉴스통신, 원주연결선 사전타당성조사 발주 (2022.6)</a></li><li><a href="https://www.wonjutoday.co.kr/news/articleView.html?idxno=122769" rel="noopener" target="_blank">원주투데이, 원주~만종 연결선 사전타당성조사 추진 (2021)</a></li><li><a href="https://www.iwjnews.com/news/articleView.html?idxno=42290" rel="noopener" target="_blank">원주신문, 4차 계획 원주~만종 확정 (2021.6)</a></li><li><a href="https://kwnews.co.kr/article/202104251292460" rel="noopener" target="_blank">강원일보, 4차 계획안에 원주연결선 포함 (2021.4)</a></li><li><a href="https://info.koreacharts.com/traintime/10111/10163/contents.html?date=2026-11-23" rel="noopener" target="_blank">민간 시간표 조회 사이트, 원주→제천 (2026년 11월 조회분)</a></li><li><a href="https://www.kr.or.kr/sub/info.do?m=05010302" rel="noopener" target="_blank">국가철도공단 사업소개</a></li></ul></div></section>
+<section class="notice" style="margin-top:24px">
+<h2>안내 및 면책사항</h2>
+<p>본 사이트는 원주 지역에 관한 정보 공유를 목적으로 운영하는 비공식 정보 페이지입니다. 공개된 자료와 언론 보도를 바탕으로 정리한 참고 정보이며, 정부·지자체·관계기관의 공식 입장을 대변하지 않습니다.</p>
+<p>계획·검토 단계의 사업은 노선, 세대수, 사업비, 일정 등이 변경되거나 취소될 수 있습니다. 부동산 가치 상승이나 사업 실현을 보장하지 않으며, 중요한 사항은 반드시 관계기관의 최신 공고와 공식 자료를 확인하시기 바랍니다.</p>
+</section>
+<footer style="padding:18px 0;color:var(--muted);font-size:12px">© 원주 지역 정보 포털 · 정보제공용이며 공신력은 제한적입니다.</footer>
+</main></body></html>
